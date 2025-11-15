@@ -15,15 +15,7 @@ import {
 import { getStorage } from "firebase/storage";
 
 // ⚙️ Configuración Firebase (tuya, corregida)
-const firebaseConfig = {
-  apiKey: "AIzaSyAyEbkd3WXTvOdWbQCc0_BJLuUuM_SeIlo",
-  authDomain: "forou-capstone.firebaseapp.com",
-  projectId: "forou-capstone",
-  storageBucket: "gs://forou-capstone.firebasestorage.app",
-  messagingSenderId: "249803577755",
-  appId: "1:249803577755:web:d685afaa3ddf25e44a293e",
-  measurementId: "G-2TC7VEP0TM"
-};
+
 
 // 🚀 Inicializar app
 export const app = initializeApp(firebaseConfig);

@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import LikeButton from "@/components/LikeButton/LikeButton";
 
 export default function VideoDetailPage({ params }: any) {
-  // 🔥 Solución al error rojo
+
   const { id } = React.use(params as Promise<{ id: string }>);
 
   const [video, setVideo] = useState<any>(null);
@@ -78,7 +78,6 @@ export default function VideoDetailPage({ params }: any) {
         <div className="mt-4 text-white">
           <h1 className="text-2xl font-bold">{video.title}</h1>
 
-          {/* ⭐ Descripción con límite de 2 líneas y ancho controlado */}
           <p
             className="text-gray-300 mt-2 max-w-[700px] line-clamp-2 break-words"
           >

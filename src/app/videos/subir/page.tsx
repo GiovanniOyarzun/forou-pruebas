@@ -17,16 +17,16 @@ export default function UploadVideo() {
   const [description, setDescription] = useState("");
   const [uploading, setUploading] = useState(false);
 
-  // 🔵 LIMITES
+
   const MAX_TITLE = 50;
   const MAX_DESCRIPTION = 150;
-  const MAX_DURATION = 60; // 60 segundos = 1 minuto
+  const MAX_DURATION = 60; 
 
   const handleUpload = async () => {
     if (!user) return alert("Debes iniciar sesión para subir un video.");
     if (!videoFile) return alert("Selecciona un archivo de video.");
 
-    // ⛔ Validar duración del video
+
     const videoElement = document.createElement("video");
     videoElement.src = URL.createObjectURL(videoFile);
 
@@ -76,7 +76,7 @@ export default function UploadVideo() {
       <h1 className="text-2xl font-bold mb-4">Subir Video</h1>
 
       <div className="w-full flex flex-col gap-3">
-        {/* 🔵 TÍTULO */}
+    
         <input
           type="text"
           value={title}
@@ -89,7 +89,7 @@ export default function UploadVideo() {
           {title.length}/{MAX_TITLE}
         </p>
 
-        {/* 🔵 DESCRIPCIÓN */}
+        
         <textarea
           value={description}
           placeholder="Descripción"
@@ -101,7 +101,6 @@ export default function UploadVideo() {
           {description.length}/{MAX_DESCRIPTION}
         </p>
 
-        {/* 🔵 INPUT VIDEO */}
         <label className="cursor-pointer bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded flex items-center gap-2 justify-center">
           <Upload size={18} />
           Seleccionar archivo
@@ -121,7 +120,6 @@ export default function UploadVideo() {
           {videoFile ? "Archivo seleccionado" : "Sin archivo seleccionado"}
         </p>
 
-        {/* VISTA PREVIA */}
         <div className="w-full h-[240px] flex items-center justify-center bg-gray-100 border rounded-lg">
           {videoFile ? (
             <video
@@ -134,7 +132,6 @@ export default function UploadVideo() {
           )}
         </div>
 
-        {/* BOTÓN SUBIR */}
         <button
           onClick={handleUpload}
           disabled={uploading}
